@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bông hoa dành cho bạn 🌸</title>
+
+<style>
+
+body{
+background: linear-gradient(135deg,#ffd6ec,#e6f0ff);
+font-family: Arial;
+text-align:center;
+padding:40px;
+}
+
+h1{
+font-size:38px;
+}
+
+img{
+width:420px;
+max-width:90%;
+height:auto;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.text{
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+}
+
+.meaning{
+margin-top:10px;
+font-size:18px;
+color:#444;
+}
+
+button{
+margin-top:25px;
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#ff6fa5;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff4f91;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🌸 Bông hoa dành cho bạn 🌸</h1>
+
+<img id="flower">
+
+<div class="text" id="wish"></div>
+<div class="meaning" id="meaning"></div>
+
+<button onclick="randomFlower()">Nhận bông hoa khác 🎲</button>
+
+<script>
+
+const flowers = [
+
+{
+img:"https://i.postimg.cc/FFfdjspB/1e707537184eff7e2ed6ef58699cb551.webp",
+wish:"Chúc bạn luôn rực rỡ và tràn đầy năng lượng 🌻",
+meaning:"Hoa hướng dương tượng trưng cho sự lạc quan và niềm tin."
+},
+
+{
+img:"https://i.postimg.cc/9zhQ22vY/1fb4d56fd5288b0ce4e00301d42e86b9.jpg",
+wish:"Mong rằng mọi điều tốt đẹp sẽ đến với bạn 💫",
+meaning:"Hoa anh đào tượng trưng cho vẻ đẹp và những khoảnh khắc quý giá."
+},
+
+{
+img:"https://i.postimg.cc/t7j4bbLD/2df22337883a7b831c6b883209a8f04e.webp",
+wish:"Chúc bạn luôn hạnh phúc và bình an 🌷",
+meaning:"Hoa tulip tượng trưng cho tình yêu và sự ấm áp."
+},
+
+{
+img:"https://i.postimg.cc/fkNRss68/3b3e1167fcfb0933070b6064ce9c72cd.webp",
+wish:"Hy vọng bạn luôn gặp nhiều may mắn 🍀",
+meaning:"Hoa tượng trưng cho sự hy vọng và khởi đầu mới."
+},
+
+{
+img:"https://i.postimg.cc/dDYVFFz9/3bed69d18edaf94d7da46207326eddea.jpg",
+wish:"Chúc bạn một ngày thật rực rỡ 🌺",
+meaning:"Hoa hồng biểu tượng cho tình yêu và sự trân trọng."
+},
+
+{
+img:"https://i.postimg.cc/YjzqqVHx/48806c7d908645789c768239278363a3.jpg",
+wish:"Chúc bạn luôn tỏa sáng theo cách riêng của mình ✨",
+meaning:"Hoa thể hiện vẻ đẹp dịu dàng và tinh tế."
+},
+
+{
+img:"https://i.postimg.cc/V5WLLT8X/4c43dc328230ea00a39fc4bf8a648904.jpg",
+wish:"Mong bạn luôn giữ nụ cười trên môi 😊",
+meaning:"Hoa cúc tượng trưng cho sự vui vẻ và lạc quan."
+},
+
+{
+img:"https://i.postimg.cc/6TXpKKDH/4c44966a1af66a50754ef82234fcebcc.jpg",
+wish:"Chúc bạn luôn gặp những điều tốt đẹp trong cuộc sống 🌼",
+meaning:"Hoa tượng trưng cho sự bình yên và hạnh phúc."
+},
+
+{
+img:"https://i.postimg.cc/4nQNNMgQ/50b3ae32db3854ac0234fe36030819e8.jpg",
+wish:"Mong bạn luôn mạnh mẽ và tự tin 🌸",
+meaning:"Hoa biểu tượng cho sự kiên cường và vẻ đẹp."
+},
+
+{
+img:"https://i.postimg.cc/RqLVV8B7/6ee50e06a1a8afce246efae8650b4978.jpg",
+wish:"Chúc bạn có thật nhiều niềm vui mỗi ngày 🌷",
+meaning:"Hoa mang ý nghĩa của sự hạnh phúc và hy vọng."
+},
+
+{
+img:"https://i.postimg.cc/WtwbbKvS/731859cff1fb85fd1dfce09a4848628b.jpg",
+wish:"Chúc bạn luôn gặp may mắn 🍀",
+meaning:"Hoa tượng trưng cho những điều tốt lành."
+},
+
+{
+img:"https://i.postimg.cc/Lh3667pN/963052e85afaa3813d8525129d9cb50d.jpg",
+wish:"Mong bạn luôn được yêu thương 💖",
+meaning:"Hoa đại diện cho tình cảm chân thành."
+},
+
+{
+img:"https://i.postimg.cc/9zYFFShP/9aece46803ec8f1c31dfbba599f16c32.jpg",
+wish:"Chúc bạn luôn bình an và vui vẻ 🌼",
+meaning:"Hoa tượng trưng cho sự nhẹ nhàng và bình yên."
+},
+
+{
+img:"https://i.postimg.cc/4nQNNMgL/b96f252260a813d34f2ac80e59b55e8b.webp",
+wish:"Mong rằng mỗi ngày của bạn đều rực rỡ 🌷",
+meaning:"Hoa mang ý nghĩa của sự tươi mới và hy vọng."
+},
+
+{
+img:"https://i.postimg.cc/nMGcc5Jd/c9367cd9c267274b72b995b4eea6d985.jpg",
+wish:"Chúc bạn luôn tỏa sáng như những bông hoa 🌸",
+meaning:"Hoa tượng trưng cho vẻ đẹp và niềm vui."
+}
+
+]
+
+function randomFlower(){
+
+let r = Math.floor(Math.random()*flowers.length)
+
+document.getElementById("flower").src = flowers[r].img
+document.getElementById("wish").innerText = flowers[r].wish
+document.getElementById("meaning").innerText = flowers[r].meaning
+
+}
+
+randomFlower()
+
+</script>
+
+</body>
+</html>
